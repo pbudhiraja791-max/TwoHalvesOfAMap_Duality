@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Game rooms + their chat messages. Open because accounts are demo/local only.
+    match /rooms/{room} {
+      allow read, write: if true;
+      match /msgs/{msg} { allow read, write: if true; }
+    }
+  }
+}
